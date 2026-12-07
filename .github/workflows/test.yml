@@ -1,0 +1,29 @@
+name: Test the install
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: macos-15
+    steps:
+      - name: Install the way the README says
+        run: brew install --cask excellent-so/tap/excellent
+      - name: Check the app
+        run: |
+          spctl -a -vv /Applications/Excellent.app
+          want="$(brew list --cask --versions excellent | awk '{print $2}')"
+          have="$(plutil -extract CFBundleShortVersionString raw /Applications/Excellent.app/Contents/Info.plist)"
+          echo "cask $want, app $have"
+          test "$want" = "$have"
+      - name: Audit the cask
+        run: brew audit --cask --online excellent-so/tap/excellent
+      - name: Uninstall
+        run: |
+          brew uninstall --cask excellent
+          test ! -e /Applications/Excellent.app
