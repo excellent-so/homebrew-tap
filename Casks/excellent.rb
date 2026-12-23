@@ -1,6 +1,6 @@
 cask "excellent" do
-  version "1.17.3"
-  sha256 "b7e4453788971d29160e1d96838daa72ba4c48d5de7b3dd548a883110214e6d1"
+  version "1.17.4"
+  sha256 "f08733b96f02bbb21374abc03c82f1a2f4fcc0bd04812e94659f012b5b6cb656"
 
   url "https://www.excellent.so/download/mac/Excellent-#{version}.dmg"
   name "Excellent"
